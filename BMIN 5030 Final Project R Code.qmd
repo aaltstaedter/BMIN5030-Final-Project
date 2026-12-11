@@ -161,6 +161,9 @@ Step 7: check class
 class(NEWanalysis_data$estimated_prevalence.y)
 class(NEWanalysis_data$heat_vulnerability_index_hvi)
 
+nrow(NEWanalysis_data)
+sum(is.na(NEWanalysis_data$heat_vulnerability_index_hvi))
+
 ```
 
 Step 8: Run correlations
@@ -274,6 +277,18 @@ Top 5 zip codes with highest prevalence of diabetes
 4.  11412
 
 5.  11691
+
+Top 5 ZIP codes with highest prevalence of hypertension
+
+1.  11207
+
+2.  10458
+
+3.  10453
+
+4.  11206
+
+5.  11212
 
 HVI of the above zip codes
 
@@ -481,7 +496,7 @@ Step 5: Identify priority ZIP codes
 priority_zips <- NEWanalysis_data %>%
   filter(
     risk_group ==
-      "High HVI + High Disease"
+      "High HVI + High Chronic Condition Burden"
   ) %>%
   select(
     zip_code,
@@ -499,7 +514,7 @@ priority_zips
 
 Step 7: Mapping
 
-Merge spatial data
+Spatial data
 
 ```{r}
 
@@ -533,6 +548,19 @@ tm_shape(map_data) +
   tm_layout(
     title = "Heat Vulnerability Index by ZIP Code"
   )
+
+sum(is.na(map_data$burden_score))
+
+## What polygons exist in the shape file but not the disease data; checking what is driving missingness
+
+setdiff(
+  map_data$modzcta,
+  NEWanalysis_data$zip_code
+)
+
+length(unique(NEWanalysis_data$zip_code))
+
+length(unique(map_data$modzcta))
 
 ```
 Step 9: Map Asthma Prevalence
@@ -655,7 +683,9 @@ From a public health perspective, these findings have critical implications for 
 
 It is important to note that limitations should be considered when interpreting these findings. First, this analysis was cross-sectional and relied on publicly available datasets from the NYC DOHMH. Because data were collected at a single point in time, causal relationships cannot be estimated. While potential associations between heat vulnerability and chronic condition burden were identified, it is not possible to determine the directionality of these relationships or whether unmeasured or confounding variables are contributing to the observed patterns.
 
-Another limitation to note is that the analysis was conducted at the ZIP code level; as a result, ecological limitations should be acknowledged. Residents within the same ZIP code can experience wide variation in socioeconomic circumstances, environmental exposures, and health status that cannot be captured by using aggregated measures. Additionally, several ZIP codes contained missing data, which results in reduced geographic coverage and could limit the generalizability of findings.
+Another limitation to note is that the analysis was conducted at the ZIP code level; as a result, ecological limitations should be acknowledged. Residents within the same ZIP code can experience wide variation in socioeconomic circumstances, environmental exposures, and health status that cannot be captured by using aggregated measures. Additionally, several ZIP codes appeared as missing in the spatial analyses. Diagnostic checks were completed and indicated that the chronic condition and HVI datasets merged successfully and that there were no missing HVI values; however, the geographic boundary file included many more Modified Zip Code Tabulation Areas (MODZCTAs) than what was included in the chronic condition prevalence datasets. As a result, many map polygons did not have corresponding chronic condition prevalence estimates and subsequently appeared as missing. This most likely reflects differences in geographic coverage and reporting within publicly availably NYC DOHMH datasets rather than an error in data processing. 
+
+It is also important to note here that ZIP codes and MODZCTAs are very comparable, but not equivalent geographic units. As a result, it is possible that there were some minor geographic inconsistencies that also contributed to missing spatial coverage. Given this information, mapped findings should be interpreted as reflections of neighborhood-level data that was available rather than complete coverage of all NYC MODZCTAs.
 
 Lastly, the HVI is itself a composite measure that incorporates several environmental and socioeconomic indicators. As a result, observed relationships between HVI and chronic condition burden may partially reflect underlying social and structural determinants of health rather than heat vulnerability alone. 
 
