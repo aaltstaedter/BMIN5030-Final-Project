@@ -12,11 +12,13 @@ execute:
 
 # Assessing Heat Vulnerability and Chronic Condition Prevalence in NYC: An Exploratory Analysis
 
-Overview: This project explores the potential relationship between heat vulnerability and chronic condition prevalence in the New York City (NYC) area. The [HVI data](https://data.cityofnewyork.us/Health/Heat-Vulnerability-Index-Rankings/4mhf-duep/about_data) comes from the New York City Department of Health and Mental Hygiene (NYC DOHMH) and the [prevalence data](https://a816-dohbesp.nyc.gov/IndicatorPublic/data-explorer/chronic-disease/?id=2465#display=summary) was obtained from the NYC Environment and Health Data Portal websites and are publicly available for download. In addition to exploring relationships between heat vulnerability and chronic condition prevalence, this project also seeks to identify potential community-level disparities that warrant further consideration.
+## Overview:
+
+This analysis explores the potential relationship between heat vulnerability and chronic condition prevalence in the New York City (NYC) area. The [HVI data](https://data.cityofnewyork.us/Health/Heat-Vulnerability-Index-Rankings/4mhf-duep/about_data) comes from the New York City Department of Health and Mental Hygiene (NYC DOHMH), and the [prevalence data](https://a816-dohbesp.nyc.gov/IndicatorPublic/data-explorer/chronic-disease/?id=2465#display=summary) were obtained from the NYC Environment and Health Data Portal. All datasets utilized in this analysis are publicly available for download. By exploring relationships between heat vulnerability and chronic condition prevalence, this project seeks to provide a foundation by which the intersection of community-level environmental and health disparities can be considered for greater intervention and prevention efforts.
 
 # Introduction:
 
-Heat exposure is a leading cause of weather-related deaths in the United States \[1\]. Heat exposure is also quite common; more than two-thirds of Americans were under heat alerts in 2023 \[2\]. Extreme heat is a particularly serious environmental health risk to New York City (NYC) residents. In fact, extreme heat is NYC's deadliest weather hazard, taking more lives than hurricanes, floods, or winter storms \[3\]. Between 2018 and 2022, there were an average of 525 heat-related deaths per year in NYC \[3\]. Most of these deaths occur in New Yorkers’ own homes, often without air conditioning (AC) \[3\]. The risk is greatest among communities already impacted by housing inequities, which disproportionately affects black New Yorkers \[3\].
+Heat exposure is a leading cause of weather-related deaths in the United States \[1\]. Heat exposure is also quite common; more than two-thirds of Americans were under heat alerts in 2023 \[2\]. Extreme heat is a particularly serious environmental health risk to New York City (NYC) residents. In fact, extreme heat is NYC's deadliest weather hazard, taking more lives than hurricanes, floods, or winter storms \[3\]. Between 2018 and 2022, there were an average of 525 heat-related deaths per year in NYC \[3\]. Most of these deaths occur in New Yorkers’ own homes, often without air conditioning (AC) \[3\]. The risk is greatest among communities already impacted by housing inequities, which are already disproportionately impacted by health inequities as well \[3\].
 
 Approximately 100 heat-exacerbated deaths each year are attributable to the most extreme heat days \[3\]. Extreme heat days are defined as days that meet the extreme heat advisory threshold in NYC from the National Weather Service \[3\]. The remaining heat-exacerbated deaths occurred on non-extreme heat days, days below the heat advisory threshold but above 82 degrees Fahrenheit \[3\]. Although these are not considered extreme weather days, they remain dangerous; the number of these types of days has increased more rapidly over the past decade than extreme heat days \[3\]. Further, although non-extreme heat days have increased rapidly, home AC rates have remained steady, suggesting AC access is not keeping pace with rising demand \[3\]. This is dangerous because without AC, indoor temperatures can become much hotter than outdoor temperatures, especially at night, and can persist for days following a heat wave \[3\].
 
@@ -28,15 +30,15 @@ Similarly, extreme heat events often exacerbate diabetes-related complications \
 
 Lastly, high temperatures and high humidity, in particular, affect people managing hypertension. When exposed to high temperatures, the body redirects blood flow to the skin to cool itself, which can raise blood pressure and increase heart rate; dehydration from sweating also reduces blood volume, further stressing the heart and potentially raising blood pressure \[10\]. The combination of these two mechanisms can exacerbate existing hypertension and put people at an increased risk of experiencing heart failure, arrhythmias, or acute cardiac events \[10\].
 
-Using a health equity lens, this assessment will use epidemiologic methods to characterize and analyze the relationship between heat vulnerability, geography, and the prevalence of chronic conditions in NYC.
+Given the health risks associated with heat waves, this analysis will apply epidemiologic methods with a health equity lens to explore the relationship between heat vulnerability, geography, and the prevalence of chronic conditions in NYC.
 
 # Methods
 
 ## Data Sources
 
-This analysis used publicly available datasets from the New York City Department of Health and Mental Hygiene (NYC DOHMH). Neighborhood-level heat vulnerability was assessed using the Heat Vulnerability Index (HVI) Rankings dataset. The HVI is a composite measures that identifies communities' risk of heat-related morbidity and mortality through environmental, social, and demographic factors (e.g., access to green space, surface temperature, etc.). Each ZIP code is scored on a scale of 1 to 5, with a 1 indicating low heat vulnerability and a 5 indicating high heat vulnerability.
+This analysis used publicly available datasets from the New York City Department of Health and Mental Hygiene (NYC DOHMH). Neighborhood-level heat vulnerability was assessed using the Heat Vulnerability Index (HVI) Rankings dataset. The HVI is a composite measure that identifies communities' risk of heat-related morbidity and mortality through environmental, social, and demographic factors (e.g., access to green space, surface temperature, etc.). Each ZIP code is scored on a scale of 1 to 5, with a 1 indicating low heat vulnerability and a 5 indicating high heat vulnerability.
 
-Chronic condition prevalence data were obtained from the NYC Environment and Health Data Portal. These data included neighborhood-level prevalence of asthma, diabetes, and hypertension among adults. ZIP code-level datasets were downloaded and merged using ZIP code to create a single dataset containing both heat vulnerability and chronic condition meaures.
+Chronic condition prevalence data were obtained from the NYC Environment and Health Data Portal. These data included neighborhood-level prevalence of asthma, diabetes, and hypertension among adults. ZIP code-level datasets were downloaded and merged using ZIP code to create a single dataset containing both heat vulnerability and chronic condition measures.
 
 Geographic boundary files for Modified ZIP Code Tabulation Areas (MODZCTAs) were obtained for spatial mapping and visualization.
 
@@ -44,17 +46,17 @@ Geographic boundary files for Modified ZIP Code Tabulation Areas (MODZCTAs) were
 
 Analysis 1: Individual Chronic Conditions and HVI
 
-Correlation analyses were conducted to assess the relationship between HVI scores and the prevalence of asthma, diabetes, and hypertension respectively. Pearson correlation coefficients, p-values, and 95% confidence intervals were obtained for each chronic condition. Three linear regression models were also created to estimate the role of HVI on asthma, diabetes, and hypertension prevalence respectively.
+Correlation analyses were conducted to assess the relationship between HVI scores and the prevalence of asthma, diabetes, and hypertension, respectively. Spearman correlation test statistics, p-values, and correlation coefficients were obtained for each chronic condition. Three linear regression models were also analyzed to estimate the role of HVI on asthma, diabetes, and hypertension prevalence, respectively, as the outcome measure.
 
 Analysis 2: Stratified Analysis by HVI
 
-To evaluate differences in chronic condition burden by different levels of heat vulnerability, NYC ZIP codes were divided into quartiles based on HVI score. Mean asthma, diabetes, and hypertension prevalences were calculated within each HVI quartile and compared to assess patterns across increasing levels of heat vulnerability. ZIP codes were also ranked according to HVI score to identify geographic pockets of vulnerability and areas with increased chronic condition prevalence.
+To evaluate differences in chronic condition burden by different levels of heat vulnerability, NYC ZIP codes were divided into quartiles based on HVI score. Mean asthma, diabetes, and hypertension prevalences were calculated within each HVI quartile and compared to assess patterns across increasing levels of heat vulnerability. ZIP codes were also ranked according to HVI score to identify geographic areas of vulnerability and areas with increased chronic condition prevalence.
 
 Analysis 3: Composite Chronic Condition Burden Score
 
 Because chronic conditions often co-occur within communities, a composite chronic condition score was created. Asthma, diabetes, and hypertension prevalence estimates were first standardized using z-scores to place all variables on a common scale. These standardized values were then summed to create a composite burden score for each ZIP code.
 
-Next, a Spearman correlation analysis was used to assess the relationship between HVI score and the composite chronic condition score. A linear regression analysis was then utilized to quantify the relationship between heat vulnerability and cumulative chronic condition burden.
+Next, a Spearman correlation analysis was used to assess the relationship between HVI score and the composite chronic condition score. A linear regression analysis was also utilized to quantify the relationship between heat vulnerability and cumulative chronic condition burden.
 
 Analysis 4: Identification of High-Risk Neighborhoods
 
@@ -119,7 +121,7 @@ chroncondition_data1 <- NEWasthma %>%
 
 ```
 
-Step 6: Merge with HVI data
+Step 6: Merge chronic condition data with HVI data
 
 ```{r}
 
@@ -154,7 +156,7 @@ NEWanalysis_data <- chroncondition_data1 %>%
 
 ```
 
-Step 7: check class
+Step 7: Check variable class
 
 ```{r}
 
@@ -189,28 +191,40 @@ cor.test(NEWanalysis_data$heat_vulnerability_index_hvi, NEWanalysis_data$estimat
 cor.test(NEWanalysis_data$heat_vulnerability_index_hvi, NEWanalysis_data$estimated_prevalence, method= "spearman")
 
 ## S= 3707.5
-## p-value= 0.01042 
+## p-value= 0.01042 (statistically significant)
 
 ```
 
-Step 9: Run Simple Linear (SLR) Regression Models
+Each Spearman correlation test yielded statistically significant results. This suggests that there is an association between HVI and asthma, diabetes, and hypertension prevalence, respectively, assuming a significance level of p\<0.05. Next, simple linear regression models will be used to further explore the potential relationship between HVI and chronic condition prevalence.
+
+Step 9: Run Simple Linear Regression (SLR) Models
 
 ```{r}
+
+## Asthma and HVI
+
+# estimated_prevalence.x = asthma prevelance
 
 SLRmodel_asthma <- lm(NEWanalysis_data$estimated_prevalence.x ~ NEWanalysis_data$heat_vulnerability_index_hvi)
 summary(SLRmodel_asthma)
 
+## Diabetes and HVI
+
+# estimated_prevalence.y = diabetes prevalence
+
 SLRmodel_diabetes <- lm(NEWanalysis_data$estimated_prevalence.y ~ NEWanalysis_data$heat_vulnerability_index_hvi)
 summary(SLRmodel_diabetes)
+
+## Hypertension and HVI
+
+# estimated_prevalence = hypertension prevalence
 
 SLRmodel_hypertension <- lm(NEWanalysis_data$estimated_prevalence ~ NEWanalysis_data$heat_vulnerability_index_hvi)
 summary(SLRmodel_hypertension)
 
 ```
 
-Based on the results of each simple linear regression model, each individual chronic condition's prevalence was significantly associated with HVI; however, this does not provide any information about how these conditions together might be associated with heat vulnerability. none of the chronic conditions' prevalence were significantly associated with HVI; however, asthma is borderline significant. Weaker linear relationships between diabetes and heat vulnerability and hypertension and heat vulnerability may be influencing these results
-
-Interpretation: Individual chronic condition prevalence ALONE does not provide enough evidence to conclude that HVI strongly tracks with chronic conditions at the ZIP level. This makes sense because chronic conditions often co-occur with one another, so only looking at the individual impact of a chronic condition on HVI does not fully capture the relationship between chronic conditions and heat vulnerability within communities.
+Based on the results of each SLR model, each chronic condition's prevalence was significantly associated with HVI; however, this data does not provide any information regarding how the prevalence of these conditions occurring together might be associated with heat vulnerability. While it is helpful to understand that there are independent associations between each of these chronic conditions and HVI, individual chronic condition prevalence alone does not provide enough evidence to conclude that HVI is strongly associated with chronic conditions at the ZIP code level. Because chronic conditions often co-occur with one another, only looking at the individual impact of a single chronic condition on HVI does not fully capture the relationship between chronic conditions and heat vulnerability within communities.
 
 ## Analysis 2: Stratified Analysis by HVI
 
@@ -218,10 +232,10 @@ Step 1: Stratify ZIP codes by HVI
 
 ```{r}
 
+## Create HVI quartiles
+
 NEWanalysis_data <- NEWanalysis_data %>%
   mutate(hvi_group= ntile(heat_vulnerability_index_hvi, 4)) 
-
-# quartiles
 
 ```
 
@@ -231,7 +245,7 @@ Step 2: Compare chronic disease across groups
 
 NEWanalysis_data %>%
   group_by(hvi_group) %>%
-  summarise(
+  summarize(
     asthma= mean(estimated_prevalence.x, na.rm= TRUE),
     diabetes= mean(estimated_prevalence.y, na.rm= TRUE),
     htn= mean(estimated_prevalence, na.rm= TRUE)
@@ -239,9 +253,9 @@ NEWanalysis_data %>%
 
 ```
 
-Output: Residents in the highest HVI quartile have a 5.57% higher asthma prevalence compared to those in the lowest quartile. Residents in the highest HVI quartile have an 8.38% higher diabetes prevalence compared to those in the lowest quartile. Residents in the highest HVI quartile have a 9.76% higher hypertension prevalence compared to those in the lowest quartile.
+Residents in the highest HVI quartile have a 5.57% higher asthma prevalence compared to those in the lowest quartile. Residents in the highest HVI quartile have an 8.38% higher diabetes prevalence compared to those in the lowest quartile. Residents in the highest HVI quartile have a 9.76% higher hypertension prevalence compared to those in the lowest quartile.
 
-Step 3: Show concentration of chronic condition prevalence by zip code
+Step 3: Show concentration of chronic condition prevalence by ZIP code
 
 ```{r}
 
@@ -254,7 +268,7 @@ print(my_tibble, n= Inf, width= Inf)
 
 ```
 
-Top 5 zip codes with highest prevalence of asthma
+Top 5 ZIP codes with highest prevalence of asthma:
 
 1.  10029
 
@@ -266,7 +280,7 @@ Top 5 zip codes with highest prevalence of asthma
 
 5.  10458
 
-Top 5 zip codes with highest prevalence of diabetes
+Top 5 ZIP codes with highest prevalence of diabetes:
 
 1.  11004
 
@@ -278,7 +292,7 @@ Top 5 zip codes with highest prevalence of diabetes
 
 5.  11691
 
-Top 5 ZIP codes with highest prevalence of hypertension
+Top 5 ZIP codes with highest prevalence of hypertension:
 
 1.  11207
 
@@ -290,7 +304,7 @@ Top 5 ZIP codes with highest prevalence of hypertension
 
 5.  11212
 
-HVI of the above zip codes
+HVI ranking of the above ZIP codes:
 
 10029: 4
 
@@ -305,6 +319,8 @@ HVI of the above zip codes
 11004: 3
 
 11412: 5
+
+As illustrated by the data presented above, there is often overlap between ZIP codes with the highest prevalence of each of the three chronic conditions. Similarly, most of the ZIP codes with the highest prevalence of at least two of the three conditions also have an HVI ranking of 4 or greater. This lends evidence to the idea that analyzing the cumulative impact of multiple chronic conditions is a more practical and informative approach to understanding the relationship between chronic condition prevalence and heat vulnerability.
 
 ## Analysis 3: Composite Chronic Condition Burden Score
 
@@ -321,7 +337,7 @@ NEWanalysis_data <- NEWanalysis_data %>%
 
 ```
 
-Step 2: Create Composite Burden Score
+Step 2a: Create composite burden score
 
 ```{r}
 
@@ -335,7 +351,7 @@ NEWanalysis_data <- NEWanalysis_data %>%
 
 ```
 
-Check first few rows
+Step 2b: Check first few rows
 
 ```{r}
 
@@ -364,9 +380,9 @@ cor.test(
 
 ```
 
-A spearman correlation analysis was conducted to assess the association between HVI and a composite chronic condition burden score derived from asthma, diabetes, and hypertension prevalence. The composite chronic condition burden score was significantly associated with HVI.
+A Spearman correlation analysis was conducted to assess the association between HVI and a composite chronic condition burden score derived from asthma, diabetes, and hypertension prevalence. The composite chronic condition burden score was significantly associated with HVI.
 
-Step 4: New Regression Analysis
+Step 4: New regression analysis
 
 ```{r}
 
@@ -379,9 +395,9 @@ summary(burden_model)
 
 ```
 
-Here, HVI is significantly associated with the burden score. ZIP codes with higher HVI scores do tend to have higher composite chronic disease burden scores.
+Here, HVI is significantly associated with the composite burden score. This suggests that ZIP codes with higher HVI scores do tend to have higher composite chronic disease burden scores, indicating that a "double burden" is occurring within certain NYC neighborhoods.
 
-Step 5: Create Figure
+Step 5: Create figure
 
 ```{r}
 
@@ -473,13 +489,15 @@ NEWanalysis_data <- NEWanalysis_data %>%
 
 ```
 
-Step 4: Examine Counts
+Step 4: Examine counts
 
 ```{r}
 
 NEWanalysis_data %>%
   count(risk_group)
 ```
+
+Number of ZIP codes in each risk category:
 
 High Disease Only: 2
 
@@ -501,10 +519,10 @@ priority_zips <- NEWanalysis_data %>%
   select(
     zip_code,
     heat_vulnerability_index_hvi,
-    burden_score,
-    estimated_prevalence.x,
-    estimated_prevalence.y,
-    estimated_prevalence
+    burden_score,           ## All 3 conditions together
+    estimated_prevalence.x, ## asthma only
+    estimated_prevalence.y, ## diabetes only
+    estimated_prevalence    ## hypertension only
   ) %>%
   arrange(desc(burden_score))
 
@@ -563,7 +581,8 @@ length(unique(NEWanalysis_data$zip_code))
 length(unique(map_data$modzcta))
 
 ```
-Step 9: Map Asthma Prevalence
+
+Step 9: Map asthma prevalence
 
 ```{r}
 
@@ -584,7 +603,7 @@ tm_shape(map_data) +
 
 ```
 
-Step 10: Map Diabetes Prevalence
+Step 10: Map diabetes prevalence
 
 ```{r}
 
@@ -605,7 +624,7 @@ tm_shape(map_data) +
 
 ```
 
-Step 11: Map Hypertension Prevalence
+Step 11: Map hypertension prevalence
 
 ```{r}
 
@@ -625,7 +644,6 @@ tm_shape(map_data) +
 
 ```
 
-
 Step 12: Map composite burden score
 
 ```{r}
@@ -644,8 +662,7 @@ tm_shape(map_data) +
 
 ```
 
-
-Step 9: Mapping combined risk categories
+Step 13: Map combined risk categories
 
 ```{r}
 
@@ -671,27 +688,27 @@ tm_shape(map_data) +
 
 # Discussion
 
-This exploratory analysis evaluated the relationship between neighborhood-level heat vulnerability and chronic condition burden across NYC ZIP codes. Initial analyses indicated weak to moderate positive, linear correlations between HVI and the presence of asthma, diabetes, and hypertension individually; however, the subsequent regression analyses demonstrated that no single condition could independently explain variation in heat vulnerability. These findings suggested that chronic condition prevalence alone does not fully explain the variety of factors included within the HVI, as this is a composite metric that includes environmental, housing, and socioeconomic characteristics in addition to health-related indicators.
+This exploratory analysis evaluated the relationship between neighborhood-level heat vulnerability and chronic condition burden across NYC ZIP codes. Initial analyses indicated positive correlations between HVI and the prevalence of asthma, diabetes, and hypertension individually. The subsequent regression analyses also demonstrated that there were associations between each chronic condition and HVI; however, chronic conditions often co-occur with one another. These findings suggest that while there are associations between chronic conditions and heat vulnerability, these individual associations alone do not reflect the reality that most communities face.
 
-When chronic conditions were considered collectively by creating a composite chronic condition burden score, a more tangible relationship emerged. The composite burden score was significantly associated with HVI, indicating that neighborhoods experiencing greater heat vulnerability may also be simultaneously experiencing multiple chronic conditions. This is important because it highlights the potential cumulative impact of chronic condition burden rather than the influence of any single chronic condition in isolation. Communities do not just experience health risks independently; rather, chronic conditions often cluster geographically within neighborhoods also experiencing economic disadvantage, limited access to AC, less access to tree coverage and green space, housing vulnerabilities, and other environmental and structural barriers. As a result, the composite burden analysis provides a broader perspective on population health vulnerability and may be a better representation of how health risks interact with communities in the context of heat vulnerability.
+When chronic conditions were considered collectively by creating a composite chronic condition burden score, more informative results were obtained. The composite burden score was significantly associated with HVI, indicating that neighborhoods experiencing greater heat vulnerability may also be simultaneously experiencing multiple chronic conditions. This is important because it highlights the potential cumulative impact of chronic condition burden rather than the influence of any single chronic condition in isolation. Communities do not just experience health risks independently; rather, chronic conditions often cluster geographically within neighborhoods also experiencing economic disadvantage, limited access to AC, less access to tree coverage and green space, housing vulnerabilities, and other environmental and structural barriers. As a result, the composite burden analysis provides a broader perspective on population health vulnerability and may be a better representation of how health risks interact with communities in the context of heat vulnerability.
 
-The geographic analyses completed further support this idea. Mapping of both HVI and the composite condition burden score indicated visible concentrations of vulnerability across specific ZIP codes. In addition, identifying neighborhoods with both high HVI and high chronic condition burden demonstrates that some communities are experiencing a “double burden” of risk. Consequently, these areas could be particularly vulnerable during periods of high to extreme heat because residents face the combined challenges of environmental exposure and underlying health conditions associated with increased susceptibility to negative health outcomes.
+The geographic analyses further support this idea. The mapping of both HVI and the composite condition burden score indicated visible concentrations of vulnerability across specific ZIP codes. In addition, identifying neighborhoods with both high HVI and high chronic condition burden demonstrates that some communities are experiencing a “double burden” of risk. Consequently, these areas could be particularly vulnerable during periods of high to extreme heat because residents face the combined challenges of environmental exposure and underlying health conditions associated with increased susceptibility to negative health outcomes.
 
-From a public health perspective, these findings have critical implications for environmental and climate adaptation planning. The HVI was specifically created to identify communities already at an increased risk for heat-related morbidity and mortality. Understanding that neighborhoods with higher HVI scores also tend to experience greater cumulative chronic condition burden suggests that environment-related risks may disproportionately affect communities already experiencing higher baseline health burdens. As extreme heat events become more frequent and severe, interventions such as cooling centers, targeted outreach, urban green space initiatives, and chronic condition management programs should be prioritized in neighborhoods already experiencing both increased heat vulnerability and chronic condition burden.
+From a public health perspective, these findings have critical implications for environmental and climate adaptation planning. The HVI was specifically created to identify communities already at an increased risk for heat-related morbidity and mortality. Understanding that neighborhoods with higher HVI scores also tend to experience greater cumulative chronic condition burden suggests that environment-related risks may disproportionately affect communities already experiencing higher baseline health burdens. As extreme heat events become more frequent and severe, interventions such as cooling centers, targeted outreach, urban green space initiatives, and chronic condition management programs should be prioritized in neighborhoods already experiencing both increased heat vulnerability and chronic condition burden. Further research should assess interventions that recognize and address the intersection between heat vulnerability and chronic condition burden.
 
 # Limitations
 
 It is important to note that limitations should be considered when interpreting these findings. First, this analysis was cross-sectional and relied on publicly available datasets from the NYC DOHMH. Because data were collected at a single point in time, causal relationships cannot be estimated. While potential associations between heat vulnerability and chronic condition burden were identified, it is not possible to determine the directionality of these relationships or whether unmeasured or confounding variables are contributing to the observed patterns.
 
-Another limitation to note is that the analysis was conducted at the ZIP code level; as a result, ecological limitations should be acknowledged. Residents within the same ZIP code can experience wide variation in socioeconomic circumstances, environmental exposures, and health status that cannot be captured by using aggregated measures. Additionally, several ZIP codes appeared as missing in the spatial analyses. Diagnostic checks were completed and indicated that the chronic condition and HVI datasets merged successfully and that there were no missing HVI values; however, the geographic boundary file included many more Modified Zip Code Tabulation Areas (MODZCTAs) than what was included in the chronic condition prevalence datasets. As a result, many map polygons did not have corresponding chronic condition prevalence estimates and subsequently appeared as missing. This most likely reflects differences in geographic coverage and reporting within publicly availably NYC DOHMH datasets rather than an error in data processing. 
+Another limitation to note is that the analysis was conducted at the ZIP code level; as a result, ecological limitations should be acknowledged. Residents within the same ZIP code can experience wide variation in socioeconomic circumstances, environmental exposures, and health status that cannot be captured by using aggregated measures. Additionally, several ZIP codes appeared as missing in the spatial analyses. Diagnostic checks were completed and indicated that the chronic condition and HVI datasets merged successfully and that there were no missing HVI values; however, the geographic boundary file included many more Modified Zip Code Tabulation Areas (MODZCTAs) than what was included in the chronic condition prevalence datasets. As a result, many map polygons did not have corresponding chronic condition prevalence estimates and subsequently appeared as missing. This most likely reflects differences in geographic coverage and reporting within publicly availably NYC DOHMH datasets rather than an error in data processing.
 
-It is also important to note here that ZIP codes and MODZCTAs are very comparable, but not equivalent geographic units. As a result, it is possible that there were some minor geographic inconsistencies that also contributed to missing spatial coverage. Given this information, mapped findings should be interpreted as reflections of neighborhood-level data that was available rather than complete coverage of all NYC MODZCTAs.
+It is also important to note here that ZIP codes and MODZCTAs are very comparable, but not equivalent geographic units. As a result, it is possible that there were some minor geographic inconsistencies that also contributed to missing spatial coverage. Given this information, mapped findings should be interpreted as reflections of neighborhood-level data that were available rather than complete coverage of all NYC MODZCTAs.
 
 Lastly, the HVI is itself a composite measure that incorporates several environmental and socioeconomic indicators. As a result, observed relationships between HVI and chronic condition burden may partially reflect underlying social and structural determinants of health rather than heat vulnerability alone. 
 
 # Conclusions
 
-This exploratory analysis examined the relationship between heat vulnerability and chronic condition prevalence at the neighborhood level across NYC ZIP codes. While asthma, diabetes, and hypertension were only modestly associated with heat vulnerability when evaluated individually, a composite chronic condition score demonstrated a stronger relationship with HVI, suggesting that cumulative health burden could be more informative than information on any single condition alone. Geographic analyses further identified neighborhoods experiencing both heat vulnerability and high chronic condition burden, highlighting areas particularly susceptible to negative health outcomes during extreme heat events. These findings support the need to consider both environmental and heat-related factors when assessing community vulnerability and allocating public health resources.
+This exploratory analysis examined the relationship between heat vulnerability and chronic condition prevalence at the neighborhood level across NYC ZIP codes. While asthma, diabetes, and hypertension were each associated with heat vulnerability when evaluated individually, a composite chronic condition score demonstrated a stronger relationship with HVI. This suggests that cumulative health burden could be more informative for understanding community-level risk than information on any single condition alone. Geographic analyses further identified neighborhoods experiencing both heat vulnerability and high chronic condition burden, highlighting areas particularly susceptible to negative health outcomes during extreme heat events. These findings support the need to consider both environmental and heat-related factors when assessing community vulnerability, allocating public health resources, and tailoring prevention and intervention strategies to meet communities' specific needs.
 
 ## References
 
